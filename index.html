@@ -482,7 +482,7 @@
   //   (a) ?test=1 in the URL, or
   //   (b) the IG handle matching one of TEST_HANDLES below (case-insensitive)
   // Test mode → unlimited replays, voucher-claim is faked (real stock untouched).
-  const TEST_HANDLES = ['swapkebolly']; // add more if you give other testers backstage access
+  const TEST_HANDLES = ['swapkebolly', 'swapnil.dance']; // add more if you give other testers backstage access
   let TEST_MODE = new URLSearchParams(window.location.search).get('test') === '1';
   function isTestHandle(ig){
     return TEST_HANDLES.includes(((ig||'').toLowerCase().replace(/^@/,'')));
@@ -886,7 +886,7 @@
       if(player){
         $('in-name').value = player.name || '';
         $('in-ig').value = player.ig || '';
-        // Auto-enable test mode for known test handles (e.g. Swapnil's @swapkebolly)
+        // Auto-enable test mode for known test handles (e.g. Swapnil's @swapnil.dance)
         if(isTestHandle(player.ig)) enableTestMode('IG handle is a registered tester');
       }
       refreshPlaysIndicator();
@@ -977,7 +977,7 @@
       show('quiz');
       renderQuestion();
     });
-    // Re-evaluate test mode on IG-input changes (so Swapnil typing 'swapkebolly' flips the badge live)
+    // Re-evaluate test mode on IG-input changes (so Swapnil typing 'swapnil.dance' flips the badge live)
     const igEl = $('in-ig');
     if(igEl){
       igEl.addEventListener('input', () => {
